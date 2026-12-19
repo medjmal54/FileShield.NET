@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FileShield.NET/FileShield.NET.csproj" />
+  <Project Path="FileShield.Tests/FileShield.Tests.csproj" />
+</Solution>
