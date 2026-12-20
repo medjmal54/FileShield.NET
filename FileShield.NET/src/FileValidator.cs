@@ -14,10 +14,17 @@ public sealed class FileValidator : IFileValidator
         _options = options;
     }
 
-    public async Task<FileValidationResult> ValidateAsync(Stream stream,string filename,long filesize,string? contentType = null,CancellationToken cancellationToken = default)
+    public async Task<FileValidationResult> ValidateAsync(Stream? stream,string filename,long filesize,string? contentType = null,CancellationToken cancellationToken = default)
     {
 
         var errors = new List<string>();
+
+        if (stream is null)
+        {
+            errors.Add("Invalid stream");
+            
+            return new FileValidationResult { Errors = errors };    
+        }
 
         if (String.IsNullOrEmpty(filename))
         {
