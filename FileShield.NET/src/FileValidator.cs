@@ -19,13 +19,6 @@ public sealed class FileValidator : IFileValidator
 
         var errors = new List<string>();
 
-        if (stream is null)
-        {
-            errors.Add("Invalid stream");
-            
-            return new FileValidationResult { Errors = errors };    
-        }
-
         if (String.IsNullOrEmpty(filename))
         {
             errors.Add("Invalid filename");
@@ -33,7 +26,7 @@ public sealed class FileValidator : IFileValidator
             return new FileValidationResult { Errors = errors };
         }
 
-        if (!stream.CanRead || !stream.CanSeek)
+        if (stream is null|| !stream.CanRead || !stream.CanSeek)
         {
             errors.Add("A readable, seekable stream is required.");
 

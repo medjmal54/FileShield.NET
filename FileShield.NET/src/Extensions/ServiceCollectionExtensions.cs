@@ -6,7 +6,7 @@ namespace FileShield.NET.src.Extensions;
 
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddFieldShield(this IServiceCollection services, Action<FileValidationOptions>? configure = null)
+    public static IServiceCollection AddFileShield(this IServiceCollection services, Action<FileValidationOptions>? configure = null)
     {
         var options = new FileValidationOptions();
 
