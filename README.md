@@ -1,8 +1,7 @@
 <div align="center">
   <img src="assets/fileshield.net.png" alt="FileShield.NET" width="220" />
-</div>
 
-# FileShield.NET
+  # FileShield.NET
 
 <!-- Badges (fill in URLs later) -->
 [![NuGet](https://img.shields.io/badge/NuGet-v1.0.0-blue.svg)](https://www.nuget.org/packages/FileShield.NET)
@@ -10,16 +9,11 @@
 [![Docs](https://img.shields.io/badge/docs-pending-lightgrey.svg)](docs)
 [![Build](https://img.shields.io/badge/build-pending-lightgrey.svg)](#)
 
+</div>
+
+
+
 > A lightweight file validation library for .NET.
-
-## Links
-
-- [NuGet Package](https://www.nuget.org/packages/FileShield.NET)
-- [Documentation](docs)
-- [API Reference](docs/api)
-- [License](LICENSE)
-- [Changelog](#changelog)
-- [Contributing](#contributing)
 
 ## About
 
