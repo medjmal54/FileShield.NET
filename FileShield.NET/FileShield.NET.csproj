@@ -5,9 +5,26 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+    <Description>
+      A lightweight .NET library that helps your app accept only safe, valid file uploads.
+    </Description>
+
+    <PackageTags>file-upload;security;validation;dotnet;aspnetcore</PackageTags>
+
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/medjmal54/FileShield.NET</RepositoryUrl>
+
+    <PackageProjectUrl>https://github.com/medjmal54/FileShield.NET</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="../README.md"
+          Pack="true"
+          PackagePath="/" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.13" />
   </ItemGroup>
 
