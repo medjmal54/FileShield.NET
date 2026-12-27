@@ -2,6 +2,7 @@
 using FileShield.NET.src.Models;
 using FileShield.NET.src.Options;
 using FileShield.NET.src.Validators;
+using Microsoft.AspNetCore.Http;
 
 namespace FileShield.NET.src;
 
@@ -88,7 +89,7 @@ public sealed class FileValidator : IFileValidator
         // 6. Archive content validation
         if (ArchiveValidator.IsArchive(Path.GetExtension(filename)))
         {
-            if (!ArchiveValidator.IsValid(stream, Path.GetExtension(filename), _options))
+            if (!ArchiveValidator.IsValid(stream, Path.GetExtension(filename), _options, cancellationToken))
             {
                 errors.Add("Archive content is invalid or unsafe.");
                 return new FileValidationResult { Errors = errors };
@@ -99,5 +100,24 @@ public sealed class FileValidator : IFileValidator
         {
             Errors = errors
         };
+    }
+
+    public async Task<FileValidationResult> ValidateAsync(
+        IFormFile formfile,
+        CancellationToken cancellationToken = default)
+    {
+        if (formfile is null)
+        {
+            return new FileValidationResult { Errors = ["No file was uploaded."] };
+        }
+
+        await using var stream = formfile.OpenReadStream();
+
+        return await ValidateAsync(
+            stream,
+            formfile.FileName,
+            formfile.Length,
+            formfile.ContentType,
+            cancellationToken);
     }
 }

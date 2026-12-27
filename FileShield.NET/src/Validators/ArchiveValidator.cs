@@ -19,7 +19,7 @@ internal static class ArchiveValidator
 
     public static bool IsArchive(string extension) => ArchiveExtensions.Contains(extension);
 
-    public static bool IsValid(Stream stream, string extension, FileValidationOptions options)
+    public static bool IsValid(Stream stream, string extension, FileValidationOptions options, CancellationToken cancellationToken = default)
     {
         if (!ArchiveExtensions.Contains(extension))
             return true;
@@ -36,6 +36,8 @@ internal static class ArchiveValidator
 
             foreach (var entry in archive.Entries)
             {
+                cancellationToken.ThrowIfCancellationRequested();
+
                 if (string.IsNullOrEmpty(entry.Name))
                     continue;
 

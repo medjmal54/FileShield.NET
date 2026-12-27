@@ -27,4 +27,8 @@
     <ProjectReference Include="..\FileShield.NET\FileShield.NET.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
 </Project>
