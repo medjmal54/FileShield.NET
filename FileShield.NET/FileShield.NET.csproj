@@ -7,8 +7,7 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Version>2.0.0</Version>
 
-    <PackageIcon>fileshield.net.png</PackageIcon>
-    <PackageIconUrl>https://github.com/medjmal54/FileShield.NET/blob/main/assets/fileshield.net.png</PackageIconUrl>
+    <PackageIcon>fileshield-icon.png</PackageIcon>
     
     <Description>
       A lightweight .NET library that helps your app accept only safe, valid file uploads.
@@ -33,7 +32,7 @@
           Pack="true"
           PackagePath="/" />
 	  
-    <None Include="../assets/fileshield.net.png"
+    <None Include="../assets/fileshield-icon.png"
           Pack="true"
           PackagePath="/" />
 	  
