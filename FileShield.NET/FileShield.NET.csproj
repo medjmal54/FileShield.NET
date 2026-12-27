@@ -5,13 +5,17 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Version>2.0.0</Version>
 
+    <PackageIcon>fileshield-icon.png</PackageIcon>
+    
     <Description>
       A lightweight .NET library that helps your app accept only safe, valid file uploads.
     </Description>
 
     <PackageTags>file-upload;security;validation;dotnet;aspnetcore</PackageTags>
 
+    <Authors>coderman</Authors>
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/medjmal54/FileShield.NET</RepositoryUrl>
 
@@ -21,11 +25,18 @@
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
   </PropertyGroup>
 
+
   <ItemGroup>
+	  
     <None Include="../README.md"
           Pack="true"
           PackagePath="/" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.13" />
+	  
+    <None Include="../assets/fileshield-icon.png"
+          Pack="true"
+          PackagePath="/" />
+	  
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
 </Project>

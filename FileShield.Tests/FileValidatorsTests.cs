@@ -2,6 +2,7 @@
 using FileShield.NET.src.Abstractions;
 using FileShield.NET.src.Options;
 using FileShield.NET.src;
+using Microsoft.AspNetCore.Http;
 
 namespace FileShield.Tests;
 
@@ -319,5 +320,52 @@ public class FileValidatorsTests
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
 
         Assert.False(result.IsValid);
+    }
+
+    [Fact]
+    public async Task ValidateAsync_IFormFile_ValidPng_ReturnsValid()
+    {
+        var stream = CreatePng();
+        IFormFile file = new FormFileStub(stream, "image.png", "image/png");
+
+        var result = await _validator.ValidateAsync(file);
+
+        Assert.True(result.IsValid);
+        Assert.Empty(result.Errors);
+    }
+
+    [Fact]
+    public async Task ValidateAsync_IFormFile_Null_ReturnsInvalid()
+    {
+        var result = await _validator.ValidateAsync((IFormFile)null!);
+
+        Assert.False(result.IsValid);
+        Assert.Contains(result.Errors, e => e.Contains("No file", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public async Task ValidateAsync_IFormFile_WrongMime_ReturnsInvalid()
+    {
+        var stream = CreatePng();
+        IFormFile file = new FormFileStub(stream, "image.png", "image/gif");
+
+        var result = await _validator.ValidateAsync(file);
+
+        Assert.False(result.IsValid);
+        Assert.Contains(result.Errors,
+            e => e.Contains("MIME", StringComparison.OrdinalIgnoreCase));
+    }
+
+    private sealed class FormFileStub(Stream stream, string fileName, string? contentType = null) : IFormFile
+    {
+        public string ContentType { get; set; } = contentType ?? string.Empty;
+        public string ContentDisposition { get; set; } = string.Empty;
+        public IHeaderDictionary Headers { get; set; } = new HeaderDictionary();
+        public long Length => stream.Length;
+        public string Name { get; set; } = "file";
+        public string FileName { get; set; } = fileName;
+        public Stream OpenReadStream() => stream;
+        public void CopyTo(Stream target) => stream.CopyTo(target);
+        public Task CopyToAsync(Stream target, CancellationToken cancellationToken = default) => stream.CopyToAsync(target, cancellationToken);
     }
 }

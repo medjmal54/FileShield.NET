@@ -4,7 +4,7 @@
   # FileShield.NET
 
 <!-- Badges (fill in URLs later) -->
-[![NuGet](https://img.shields.io/badge/NuGet-v1.0.0-blue.svg)](https://www.nuget.org/packages/FileShield.NET)
+[![NuGet](https://img.shields.io/badge/NuGet-v2.0.0-blue.svg)](https://www.nuget.org/packages/FileShield.NET)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-pending-lightgrey.svg)](docs)
 [![Build](https://img.shields.io/badge/build-pending-lightgrey.svg)](#)
@@ -41,7 +41,7 @@ FileShield.NET is a validation layer, not a malware scanner. Magic bytes and cli
 dotnet add package FileShield.NET
 ```
 
-The library targets `net10.0` and depends only on `Microsoft.Extensions.DependencyInjection.Abstractions` for the DI integration.
+The library targets `net10.0` and uses the ASP.NET Core shared framework (`Microsoft.AspNetCore.App`) for `IFormFile` and DI integration.
 
 ## Quick Start
 
@@ -95,18 +95,23 @@ public sealed class UploadsController(IFileValidator validator) : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Post(IFormFile file)
     {
-        await using var stream = file.OpenReadStream();
-
-        var result = await validator.ValidateAsync(
-            stream,
-            file.FileName,
-            file.Length,
-            file.ContentType,
-            HttpContext.RequestAborted);
+        var result = await validator.ValidateAsync(file, HttpContext.RequestAborted);
 
         return result.IsValid ? Ok() : BadRequest(result.Errors);
     }
 }
+```
+
+You can also validate a file outside ASP.NET Core by using the stream-based overload:
+
+```csharp
+await using var stream = File.OpenRead("photo.png");
+var result = await validator.ValidateAsync(
+    stream,
+    "photo.png",
+    stream.Length,
+    "image/png",
+    cancellationToken);
 ```
 
 ## Configuration
@@ -160,6 +165,12 @@ These checks validate structure only. They do not scan for malware or inspect th
 - Multi-targeting to broaden supported frameworks beyond `net10.0`.
 
 ## Changelog
+
+### 2.0.0
+
+- Added `ValidateAsync(IFormFile, CancellationToken)` for ASP.NET Core uploads.
+- Kept the stream-based `ValidateAsync` overload for non-ASP.NET scenarios.
+- Updated the library to target `net10.0` and use the ASP.NET Core shared framework.
 
 ### 1.0.0
 
