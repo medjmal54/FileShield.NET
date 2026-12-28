@@ -2,7 +2,9 @@
 using FileShield.NET.src.Abstractions;
 using FileShield.NET.src.Options;
 using FileShield.NET.src;
+using FileShield.NET.src.Extensions;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace FileShield.Tests;
 
@@ -354,6 +356,97 @@ public class FileValidatorsTests
         Assert.False(result.IsValid);
         Assert.Contains(result.Errors,
             e => e.Contains("MIME", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public async Task ValidateAsync_ZipSlipInFolderEntry_ReturnsInvalid()
+    {
+        using var stream = CreateZip(new Dictionary<string, byte[]>
+        {
+            ["../evil/"] = [],
+            ["ok.txt"] = [1, 2, 3]
+        });
+        var validator = new FileValidator(new FileValidationOptions
+        {
+            MaxFileSize = 1024 * 1024,
+            AllowedExtensions = [".zip"]
+        });
+
+        var result = await validator.ValidateAsync(stream, "archive.zip", stream.Length);
+
+        Assert.False(result.IsValid);
+        Assert.Contains(result.Errors, e => e.Contains("Archive", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public async Task ValidateAsync_ZipHighCompressionRatio_ReturnsInvalid()
+    {
+        using var stream = CreateZip(new Dictionary<string, byte[]>
+        {
+            ["zeros.bin"] = new byte[1024 * 1024]
+        });
+        var validator = new FileValidator(new FileValidationOptions
+        {
+            MaxFileSize = 4 * 1024 * 1024,
+            AllowedExtensions = [".zip"],
+            MaxArchiveEntryUncompressedSize = 4 * 1024 * 1024,
+            MaxArchiveTotalUncompressedSize = 8 * 1024 * 1024
+        });
+
+        var result = await validator.ValidateAsync(stream, "archive.zip", stream.Length);
+
+        Assert.False(result.IsValid);
+    }
+
+    [Fact]
+    public async Task ValidateAsync_BrokenStream_ReturnsInvalidInsteadOfThrowing()
+    {
+        using var stream = new BrokenStream([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]);
+
+        var result = await _validator.ValidateAsync(stream, "image.png", 8);
+
+        Assert.False(result.IsValid);
+        Assert.NotEmpty(result.Errors);
+    }
+
+    [Fact]
+    public void AddFileShield_ZeroMaxFileSize_Throws()
+    {
+        var services = new ServiceCollection();
+
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            services.AddFileShield(o => o.MaxFileSize = 0));
+    }
+
+    [Fact]
+    public void AddFileShield_ExtensionWithoutDot_Throws()
+    {
+        var services = new ServiceCollection();
+
+        Assert.Throws<ArgumentException>(() =>
+            services.AddFileShield(o => o.AllowedExtensions = ["png"]));
+    }
+
+    [Fact]
+    public void AddFileShield_ValidOptions_RegistersValidator()
+    {
+        var services = new ServiceCollection();
+
+        services.AddFileShield(o =>
+        {
+            o.AllowedExtensions = [".png"];
+            o.MaxFileSize = 1024 * 1024;
+        });
+
+        using var provider = services.BuildServiceProvider();
+
+        Assert.NotNull(provider.GetService<IFileValidator>());
+    }
+
+    private sealed class BrokenStream : MemoryStream
+    {
+        public BrokenStream(byte[] data) : base(data) { }
+        public override long Length => throw new IOException("Stream is closed.");
     }
 
     private sealed class FormFileStub(Stream stream, string fileName, string? contentType = null) : IFormFile
