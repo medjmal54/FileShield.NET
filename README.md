@@ -4,10 +4,10 @@
   # FileShield.NET
 
 <!-- Badges (fill in URLs later) -->
-[![NuGet](https://img.shields.io/badge/NuGet-v2.0.0-blue.svg)](https://www.nuget.org/packages/FileShield.NET)
+[![NuGet](https://img.shields.io/badge/NuGet-v2.1.0-blue.svg)](https://www.nuget.org/packages/FileShield.NET)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-pending-lightgrey.svg)](docs)
-[![Build](https://img.shields.io/badge/build-pending-lightgrey.svg)](#)
+[![Docs](https://img.shields.io/badge/docs-website-0f766e.svg)](https://fileshieldnet.netlify.app/)
+[![Build](https://img.shields.io/badge/build-GitHub_Actions-2ea44f.svg)](https://github.com/medjmal54/FileShield.NET/actions)
 
 </div>
 
@@ -164,7 +164,19 @@ These checks validate structure only. They do not scan for malware or inspect th
 - **v2** — pluggable content scanners for antivirus/analysis services and deeper format validation.
 - Multi-targeting to broaden supported frameworks beyond `net10.0`.
 
+## Documentation
+
+Documentation is live at [fileshieldnet.netlify.app](https://fileshieldnet.netlify.app/). The static site source is in [`Docs/`](Docs/index.html) and is deployed on Netlify (see [`netlify.toml`](netlify.toml)).
+
 ## Changelog
+
+### 2.1.0
+
+- Validate `FileValidationOptions` on registration (size, archive limits, extension format).
+- Catch broken streams and damaged ZIPs and return a validation error instead of throwing.
+- Detect zip-slip in folder entries as well as file entries.
+- Count the real uncompressed bytes of archive entries to defend against spoofed ZIP headers.
+- Enforce compression-ratio limits to reduce decompression-bomb risk.
 
 ### 2.0.0
 
