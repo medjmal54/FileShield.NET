@@ -38,6 +38,10 @@ internal static class ArchiveValidator
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
+                // check the path first, even for folders like "../evil/"
+                if (!IsSafeEntryName(entry.FullName))
+                    return false;
+
                 if (string.IsNullOrEmpty(entry.Name))
                     continue;
 
@@ -45,24 +49,24 @@ internal static class ArchiveValidator
                 if (entryCount > options.MaxArchiveEntryCount)
                     return false;
 
-                if (!IsSafeEntryName(entry.FullName))
-                    return false;
-
                 if (entry.Length < 0 || entry.Length > options.MaxArchiveEntryUncompressedSize)
                     return false;
 
-                totalUncompressed += entry.Length;
-                if (totalUncompressed > options.MaxArchiveTotalUncompressedSize)
+                // The header can lie about the size, so read the entry and count the real bytes.
+                long entryLimit;
+                if (entry.CompressedLength <= 0)
+                    entryLimit = 0;
+                else
+                    entryLimit = Math.Min(
+                        options.MaxArchiveEntryUncompressedSize,
+                        (long)(entry.CompressedLength * options.MaxCompressionRatio));
+
+                long? actualSize = ReadActualSize(entry, entryLimit, cancellationToken);
+                if (actualSize is null)
                     return false;
 
-                if (entry.CompressedLength > 0)
-                {
-                    double ratio = (double)entry.Length / entry.CompressedLength;
-                    if (ratio > options.MaxCompressionRatio)
-                        return false;
-                }
-
-                if (entry.Length > 0 && !CanReadEntry(entry))
+                totalUncompressed += actualSize.Value;
+                if (totalUncompressed > options.MaxArchiveTotalUncompressedSize)
                     return false;
             }
 
@@ -87,6 +91,10 @@ internal static class ArchiveValidator
         {
             return false;
         }
+        catch (IOException)
+        {
+            return false;
+        }
         finally
         {
             stream.Position = originalPosition;
@@ -98,29 +106,65 @@ internal static class ArchiveValidator
         if (string.IsNullOrWhiteSpace(fullName))
             return false;
 
-        if (fullName.Contains("..", StringComparison.Ordinal) ||
-            fullName.Contains('\\') ||
-            fullName.StartsWith("/", StringComparison.Ordinal) ||
-            Path.IsPathRooted(fullName))
+        if (fullName.Contains('\\'))
+            return false;
+
+        if (fullName.StartsWith("/", StringComparison.Ordinal) ||
+            Path.IsPathRooted(fullName) ||
+            fullName.Contains(':'))
             return false;
 
         if (fullName.Any(char.IsControl))
             return false;
 
+        foreach (var part in fullName.Split('/'))
+        {
+            if (part == "..")
+                return false;
+        }
+
         return true;
     }
 
-    private static bool CanReadEntry(ZipArchiveEntry entry)
+    // Returns the real uncompressed size, or null if the entry is unreadable or over the limit.
+    private static long? ReadActualSize(ZipArchiveEntry entry, long limit, CancellationToken cancellationToken)
     {
         try
         {
             using var entryStream = entry.Open();
-            Span<byte> buffer = stackalloc byte[1];
-            return entryStream.Read(buffer) >= 0;
+            Span<byte> buffer = stackalloc byte[8192];
+            long total = 0;
+
+            while (true)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+
+                int read = entryStream.Read(buffer);
+                if (read == 0)
+                    break;
+
+                total += read;
+                if (total > limit)
+                    return null;
+            }
+
+            return total;
         }
         catch (InvalidDataException)
         {
-            return false;
+            return null;
+        }
+        catch (IOException)
+        {
+            return null;
+        }
+        catch (NotSupportedException)
+        {
+            return null;
+        }
+        catch (ArgumentException)
+        {
+            return null;
         }
     }
 }
