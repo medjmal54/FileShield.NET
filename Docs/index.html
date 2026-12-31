@@ -1,0 +1,900 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FileShield.NET is a lightweight .NET library for safe file upload validation: extension allow-listing, signatures, MIME checks, and ZIP/OOXML archive safety.">
+  <meta name="theme-color" content="#0f766e">
+  <title>FileShield.NET — Safe file upload validation for .NET</title>
+  <link rel="icon" href="assets/fileshield-icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="FileShield.NET home">
+        <img src="assets/fileshield-icon.png" alt="" width="36" height="36" class="brand-mark">
+        <span class="brand-name">FileShield<span class="brand-dot">.NET</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#quickstart">Quick start</a>
+        <a class="nav-link" href="#api">API</a>
+        <a class="nav-link" href="#configuration">Configuration</a>
+        <a class="nav-link" href="#file-types">File types</a>
+        <a class="nav-link" href="#archive-safety">Archive safety</a>
+        <a class="nav-link nav-link-github" href="https://github.com/medjmal54/FileShield.NET" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-glow hero-glow-a"></div>
+        <div class="hero-glow hero-glow-b"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>Open-source .NET library</span>
+          </p>
+          <h1 class="hero-title">
+            Accept uploads.
+            <span class="hero-title-accent">Reject the bad ones.</span>
+          </h1>
+          <p class="hero-lead">
+            <strong>FileShield.NET</strong> validates file uploads before they reach your app's trust boundary &mdash;
+            filename safety, extension allow-lists, size limits, magic-byte signatures, MIME checks, and ZIP/OOXML archive inspection,
+            behind one <code>IFileValidator</code> you can inject anywhere.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#quickstart">Get started</a>
+            <a class="btn btn-secondary" href="https://www.nuget.org/packages/FileShield.NET" target="_blank" rel="noopener noreferrer">
+              <span>NuGet package</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-label">Version</span>
+              <span class="meta-value">v2.1.0</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-label">Target</span>
+              <span class="meta-value">net10.0</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-label">License</span>
+              <span class="meta-value">MIT</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="code-window">
+            <div class="code-window-bar">
+              <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="code-window-title">Program.cs</span>
+              <span class="code-window-lang">C#</span>
+            </div>
+            <pre class="code-block"><code><span class="tok-kw">using</span> FileShield.NET.src.Extensions;
+
+builder.Services.<span class="tok-fn">AddFileShield</span>(options =&gt;
+{
+    options.MaxFileSize = <span class="tok-num">10</span> * <span class="tok-num">1024</span> * <span class="tok-num">1024</span>;
+    options.AllowedExtensions =
+        [<span class="tok-str">".png"</span>, <span class="tok-str">".jpg"</span>, <span class="tok-str">".pdf"</span>, <span class="tok-str">".docx"</span>];
+});</code></pre>
+          </div>
+          <p class="hero-panel-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22a10 10 0 100-20 10 10 0 000 20z"/><path d="M8.5 12.5l2.2 2.2 4.8-5"/></svg>
+            <span>Register once. Inject <code>IFileValidator</code> wherever you accept files.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="trust-strip" aria-label="At a glance">
+      <div class="container trust-strip-inner">
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-5"/></svg>
+          </span>
+          <span class="trust-text"><strong>Defense in depth</strong> &mdash; 7 checks, one call</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L4 14h7l-1 8 10-12h-7z"/></svg>
+          </span>
+          <span class="trust-text"><strong>Fail-fast</strong> &mdash; stops at the first error</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h11M4 12h11M4 17h7"/><path d="M17 15l2 2 3-4"/></svg>
+          </span>
+          <span class="trust-text"><strong>Stream-friendly</strong> &mdash; position preserved</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <span class="trust-text"><strong>DI-ready</strong> &mdash; ASP.NET Core built in</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Why FileShield.NET</span></p>
+          <h2 class="section-title">One validator, <span class="text-accent">every layer of defense.</span></h2>
+          <p class="section-lead">A file's extension, its bytes, its name, and its container structure can all lie. FileShield.NET checks each one so a single spoofed signal isn't enough to get through.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V7l-5-5z"/><path d="M14 2v5h5M9 13h6M9 17h4"/></svg>
+            </div>
+            <h3 class="feature-title">Filename safety</h3>
+            <p class="feature-text">Rejects empty names, path separators, traversal segments (<code>..</code>), control characters, and invalid filename characters.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l2 2 4-5"/><path d="M20 12a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
+            </div>
+            <h3 class="feature-title">Extension allow-list</h3>
+            <p class="feature-text">Only the extensions you configure are accepted. Matching is case-insensitive and always requires the leading dot.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20V10M6 20V4M18 20v-6"/></svg>
+            </div>
+            <h3 class="feature-title">Size limits</h3>
+            <p class="feature-text">Enforces a configurable maximum size, rejects empty files, and verifies the declared size matches the actual stream length.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.6-4.9-2.6L7.1 17.3 8 11.7 4 7.8 9.5 7z"/></svg>
+            </div>
+            <h3 class="feature-title">Magic-byte signatures</h3>
+            <p class="feature-text">Reads the real file bytes and confirms they match the expected signature for the extension. A renamed <code>.exe</code> won't pass as a <code>.png</code>.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-5 5a2 2 0 01-2.828 0l-7-7A2 2 0 015 10V5a2 2 0 012-2z"/></svg>
+            </div>
+            <h3 class="feature-title">MIME type validation</h3>
+            <p class="feature-text">Optionally confirms the supplied content type matches the extension. Parameter suffixes like <code>; charset=utf-8</code> are handled correctly.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8"/><path d="M3 8l2-4h14l2 4M10 12h4"/></svg>
+            </div>
+            <h3 class="feature-title">Archive safety</h3>
+            <p class="feature-text">Inspects ZIP/OOXML containers for zip-slip paths, entry-count limits, decompression-bomb ratios, and missing Office parts.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6M13 4l-2 16"/></svg>
+            </div>
+            <h3 class="feature-title">DI-ready</h3>
+            <p class="feature-text">Register once with <code>AddFileShield(...)</code> and inject <code>IFileValidator</code> into controllers, minimal APIs, or services.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4v5h.582m14.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-13.357 2m13.357-2H15"/></svg>
+            </div>
+            <h3 class="feature-title">Stream-friendly</h3>
+            <p class="feature-text">Reads the stream asynchronously, restores its original position before returning, and accepts a <code>CancellationToken</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft" id="quickstart">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Quick start</span></p>
+            <h2 class="section-title">Up and running in <span class="text-accent">minutes.</span></h2>
+            <p class="section-lead">Install the package, configure what you accept, and validate before you store or process anything.</p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-num">01</span>
+              <h3 class="step-title">Install</h3>
+            </div>
+            <p class="step-text">Add the package from NuGet. FileShield.NET targets <code>net10.0</code> and uses the ASP.NET Core shared framework.</p>
+            <div class="code-window code-window-compact">
+              <div class="code-window-bar">
+                <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="code-window-title">Terminal</span>
+                <button class="copy-btn" data-copy="dotnet add package FileShield.NET" aria-label="Copy install command">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <pre class="code-block"><code><span class="tok-prompt">$</span> dotnet add package FileShield.NET</code></pre>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-num">02</span>
+              <h3 class="step-title">Register</h3>
+            </div>
+            <p class="step-text">Configure the allow-list and limits once at startup. Options are validated when the service is registered.</p>
+            <div class="code-window code-window-compact">
+              <div class="code-window-bar">
+                <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="code-window-title">Program.cs</span>
+                <button class="copy-btn" data-copy="builder.Services.AddFileShield(options =>&#10;{&#10;    options.MaxFileSize = 10 * 1024 * 1024;&#10;    options.AllowedExtensions = [&quot;.png&quot;, &quot;.jpg&quot;, &quot;.pdf&quot;];&#10;});" aria-label="Copy registration code">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <pre class="code-block"><code>builder.Services.<span class="tok-fn">AddFileShield</span>(options =&gt;
+{
+    options.MaxFileSize = <span class="tok-num">10</span> * <span class="tok-num">1024</span> * <span class="tok-num">1024</span>;
+    options.AllowedExtensions = [<span class="tok-str">".png"</span>, <span class="tok-str">".jpg"</span>, <span class="tok-str">".pdf"</span>];
+});</code></pre>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-num">03</span>
+              <h3 class="step-title">Validate</h3>
+            </div>
+            <p class="step-text">Inject <code>IFileValidator</code> and check the upload before accepting it. The result tells you exactly why a file failed.</p>
+            <div class="code-window code-window-compact">
+              <div class="code-window-bar">
+                <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="code-window-title">UploadsController.cs</span>
+                <button class="copy-btn" data-copy="[ApiController]&#10;[Route(&quot;api/uploads&quot;)]&#10;public sealed class UploadsController(IFileValidator validator) : ControllerBase&#10;{&#10;    [HttpPost]&#10;    public async Task&lt;IActionResult&gt; Post(IFormFile file)&#10;    {&#10;        var result = await validator.ValidateAsync(file, HttpContext.RequestAborted);&#10;        return result.IsValid ? Ok() : BadRequest(result.Errors);&#10;    }&#10;}" aria-label="Copy controller code">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <pre class="code-block"><code>[<span class="tok-type">ApiController</span>]
+[<span class="tok-type">Route</span>(<span class="tok-str">"api/uploads"</span>)]
+<span class="tok-kw">public sealed class</span> <span class="tok-type">UploadsController</span>(<span class="tok-type">IFileValidator</span> validator) : <span class="tok-type">ControllerBase</span>
+{
+    [<span class="tok-type">HttpPost</span>]
+    <span class="tok-kw">public async</span> <span class="tok-type">Task</span>&lt;<span class="tok-type">IActionResult</span>&gt; <span class="tok-fn">Post</span>(<span class="tok-type">IFormFile</span> file)
+    {
+        <span class="tok-kw">var</span> result = <span class="tok-kw">await</span> validator.<span class="tok-fn">ValidateAsync</span>(
+            file, HttpContext.RequestAborted);
+
+        <span class="tok-kw">return</span> result.IsValid ? <span class="tok-fn">Ok</span>() : <span class="tok-fn">BadRequest</span>(result.Errors);
+    }
+}</code></pre>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout">
+          <div class="callout-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div class="callout-body">
+            <p class="callout-title">No ASP.NET Core? No problem.</p>
+            <p class="callout-text">Use the stream-based overload directly &mdash; it works in workers, console apps, and any other .NET host.</p>
+          </div>
+          <a class="callout-link" href="#api-stream">See the overload <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="how-it-works">
+      <div class="container split">
+        <div class="split-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>How it works</span></p>
+          <h2 class="section-title">Fail fast. <span class="text-accent">Report clearly.</span></h2>
+          <p class="section-lead">Validation runs as a short-circuit pipeline. Each check runs in order, and the first failure returns immediately with a clear error &mdash; no wasted work, no ambiguous exceptions.</p>
+          <ul class="check-list">
+            <li>
+              <span class="check-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span><strong>Order matters.</strong> Cheap checks (name, extension, size) run before reading bytes or opening archives.</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span><strong>Stream position restored.</strong> The stream is left exactly where you handed it in, so you can read it right after validation.</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span><strong>No surprise throws.</strong> Invalid or unreadable files produce a result with errors. <code>OperationCanceledException</code> is the only exception propagated.</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span><strong>Catalog-driven rules.</strong> Signatures and allowed MIME types live together per format, so they can't drift apart.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="split-visual">
+          <div class="flow-card">
+            <div class="flow-card-header">
+              <span class="flow-card-title">Validation pipeline</span>
+              <span class="flow-card-badge">fail-fast</span>
+            </div>
+            <ol class="flow-steps">
+              <li class="flow-step">
+                <span class="flow-step-num">1</span>
+                <span class="flow-step-body"><span class="flow-step-name">Filename</span><span class="flow-step-desc">safe name, no traversal</span></span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-step-num">2</span>
+                <span class="flow-step-body"><span class="flow-step-name">Extension</span><span class="flow-step-desc">on the allow-list</span></span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-step-num">3</span>
+                <span class="flow-step-body"><span class="flow-step-name">Size</span><span class="flow-step-desc">within limit, not empty</span></span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-step-num">4</span>
+                <span class="flow-step-body"><span class="flow-step-name">Stream length</span><span class="flow-step-desc">matches declared size</span></span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-step-num">5</span>
+                <span class="flow-step-body"><span class="flow-step-name">Signature</span><span class="flow-step-desc">magic bytes match type</span></span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-step-num">6</span>
+                <span class="flow-step-body"><span class="flow-step-name">MIME type</span><span class="flow-step-desc">content type agrees</span></span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-step-num">7</span>
+                <span class="flow-step-body"><span class="flow-step-name">Archive safety</span><span class="flow-step-desc">ZIP/OOXML structure</span></span>
+              </li>
+            </ol>
+            <div class="flow-result">
+              <span class="flow-result-ok">All pass &rarr; <strong>IsValid = true</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft" id="api">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>API</span></p>
+          <h2 class="section-title">A small surface area, <span class="text-accent">by design.</span></h2>
+          <p class="section-lead">One interface, one options object, one result. Everything you need is discoverable from <code>IFileValidator</code>.</p>
+        </div>
+
+        <div class="api-grid">
+          <article class="api-card">
+            <div class="api-card-header">
+              <span class="api-kind">Interface</span>
+              <h3 class="api-name">IFileValidator</h3>
+            </div>
+            <p class="api-desc">The main abstraction. Register it with DI or construct <code>FileValidator</code> directly.</p>
+            <div class="code-window code-window-compact">
+              <div class="code-window-bar">
+                <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="code-window-title">IFileValidator.cs</span>
+              </div>
+              <pre class="code-block"><code><span class="tok-kw">public interface</span> <span class="tok-type">IFileValidator</span>
+{
+    <span class="tok-type">Task</span>&lt;<span class="tok-type">FileValidationResult</span>&gt; <span class="tok-fn">ValidateAsync</span>(
+        <span class="tok-type">Stream</span>? stream,
+        <span class="tok-kw">string</span> filename,
+        <span class="tok-kw">long</span> filesize,
+        <span class="tok-kw">string</span>? contentType = <span class="tok-kw">null</span>,
+        <span class="tok-type">CancellationToken</span> cancellationToken = <span class="tok-kw">default</span>);
+
+    <span class="tok-type">Task</span>&lt;<span class="tok-type">FileValidationResult</span>&gt; <span class="tok-fn">ValidateAsync</span>(
+        <span class="tok-type">IFormFile</span> formfile,
+        <span class="tok-type">CancellationToken</span> cancellationToken = <span class="tok-kw">default</span>);
+}</code></pre>
+            </div>
+          </article>
+
+          <article class="api-card">
+            <div class="api-card-header">
+              <span class="api-kind">Result</span>
+              <h3 class="api-name">FileValidationResult</h3>
+            </div>
+            <p class="api-desc">A simple result object. No exceptions for invalid files &mdash; inspect <code>IsValid</code> and <code>Errors</code>.</p>
+            <div class="code-window code-window-compact">
+              <div class="code-window-bar">
+                <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="code-window-title">FileValidationResult.cs</span>
+              </div>
+              <pre class="code-block"><code><span class="tok-kw">public sealed class</span> <span class="tok-type">FileValidationResult</span>
+{
+    <span class="tok-kw">public bool</span> IsValid =&gt; Errors.Count == <span class="tok-num">0</span>;
+
+    <span class="tok-kw">public</span> <span class="tok-type">IReadOnlyCollection</span>&lt;<span class="tok-kw">string</span>&gt; Errors { <span class="tok-kw">get</span>; <span class="tok-kw">init</span>; }
+        = Array.Empty&lt;<span class="tok-kw">string</span>&gt;();
+}</code></pre>
+            </div>
+            <p class="api-note">On failure, <code>Errors</code> contains a clear, human-readable reason (e.g. <em>"File signature does not match its extension."</em>).</p>
+          </article>
+        </div>
+
+        <div class="api-overloads" id="api-stream">
+          <h3 class="subsection-title">Two overloads, two contexts</h3>
+          <div class="overload-grid">
+            <div class="overload-card">
+              <div class="overload-badge">ASP.NET Core</div>
+              <h4 class="overload-title"><code>ValidateAsync(IFormFile, CancellationToken)</code></h4>
+              <p class="overload-text">Accepts an <code>IFormFile</code> directly. Reads the filename, length, and content type from the upload for you.</p>
+              <div class="code-window code-window-compact">
+                <div class="code-window-bar">
+                  <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="code-window-title">Controller</span>
+                </div>
+                <pre class="code-block"><code><span class="tok-kw">var</span> result = <span class="tok-kw">await</span> validator.<span class="tok-fn">ValidateAsync</span>(
+    file,
+    HttpContext.RequestAborted);</code></pre>
+              </div>
+            </div>
+            <div class="overload-card">
+              <div class="overload-badge overload-badge-neutral">Any .NET host</div>
+              <h4 class="overload-title"><code>ValidateAsync(Stream, filename, filesize, contentType?, ct)</code></h4>
+              <p class="overload-text">Works with any readable, seekable stream. Pass <code>contentType</code> to enable MIME validation, or <code>null</code> to skip it.</p>
+              <div class="code-window code-window-compact">
+                <div class="code-window-bar">
+                  <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="code-window-title">Worker / Console</span>
+                </div>
+                <pre class="code-block"><code><span class="tok-kw">await using var</span> stream = File.<span class="tok-fn">OpenRead</span>(<span class="tok-str">"photo.png"</span>);
+
+<span class="tok-kw">var</span> result = <span class="tok-kw">await</span> validator.<span class="tok-fn">ValidateAsync</span>(
+    stream,
+    <span class="tok-str">"photo.png"</span>,
+    stream.Length,
+    <span class="tok-str">"image/png"</span>,
+    cancellationToken);</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="api-register">
+          <div class="api-register-copy">
+            <h3 class="subsection-title">Dependency injection</h3>
+            <p class="section-lead">A single extension method registers both <code>FileValidationOptions</code> and <code>IFileValidator</code> as singletons. Invalid options fail early with a clear exception.</p>
+            <ul class="check-list check-list-compact">
+              <li><span class="check-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg></span><span><code>MaxFileSize</code> must be greater than zero.</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg></span><span>Archive limits must be greater than zero.</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg></span><span>Every allowed extension must include the leading dot (e.g. <code>".png"</code>).</span></li>
+            </ul>
+          </div>
+          <div class="code-window">
+            <div class="code-window-bar">
+              <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="code-window-title">Program.cs</span>
+            </div>
+            <pre class="code-block"><code><span class="tok-kw">using</span> FileShield.NET.src.Extensions;
+
+builder.Services.<span class="tok-fn">AddFileShield</span>(options =&gt;
+{
+    options.MaxFileSize = <span class="tok-num">10</span> * <span class="tok-num">1024</span> * <span class="tok-num">1024</span>;
+    options.AllowedExtensions = [<span class="tok-str">".png"</span>, <span class="tok-str">".jpg"</span>, <span class="tok-str">".pdf"</span>];
+
+    <span class="tok-com">// Archive safety (ZIP / OOXML)</span>
+    options.MaxArchiveEntryCount = <span class="tok-num">1000</span>;
+    options.MaxArchiveEntryUncompressedSize = <span class="tok-num">100</span> * <span class="tok-num">1024</span> * <span class="tok-num">1024</span>;
+    options.MaxArchiveTotalUncompressedSize = <span class="tok-num">500</span> * <span class="tok-num">1024</span> * <span class="tok-num">1024</span>;
+    options.MaxCompressionRatio = <span class="tok-num">100</span>;
+});</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="configuration">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Configuration</span></p>
+          <h2 class="section-title">Sensible defaults. <span class="text-accent">Full control.</span></h2>
+          <p class="section-lead">Every limit lives in <code>FileValidationOptions</code>. Tune them to match your application's risk profile.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="options-table">
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>Default</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>MaxFileSize</code></td>
+                <td><span class="default-pill">10 MB</span></td>
+                <td>Maximum accepted file size in bytes. Zero and negative values are rejected at registration and at validation.</td>
+              </tr>
+              <tr>
+                <td><code>AllowedExtensions</code></td>
+                <td><span class="default-pill default-pill-muted">empty</span></td>
+                <td>Case-insensitive allow-list of extensions. Each entry must include the leading dot (e.g. <code>".png"</code>).</td>
+              </tr>
+              <tr>
+                <td><code>MaxArchiveEntryCount</code></td>
+                <td><span class="default-pill">1,000</span></td>
+                <td>Maximum number of entries allowed inside a ZIP/OOXML container.</td>
+              </tr>
+              <tr>
+                <td><code>MaxArchiveEntryUncompressedSize</code></td>
+                <td><span class="default-pill">100 MB</span></td>
+                <td>Maximum uncompressed size of a single archive entry. The actual bytes read are counted, not just the header value.</td>
+              </tr>
+              <tr>
+                <td><code>MaxArchiveTotalUncompressedSize</code></td>
+                <td><span class="default-pill">500 MB</span></td>
+                <td>Maximum total uncompressed size across all entries in the archive.</td>
+              </tr>
+              <tr>
+                <td><code>MaxCompressionRatio</code></td>
+                <td><span class="default-pill">100</span></td>
+                <td>Rejects entries whose uncompressed/compressed ratio exceeds this value &mdash; a guard against decompression bombs.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span><strong>MIME validation is opt-in per call.</strong> Pass a <code>contentType</code> to <code>ValidateAsync</code> to enforce it; pass <code>null</code> or whitespace to skip the check.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="file-types">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Supported file types</span></p>
+          <h2 class="section-title">Built-in signatures, <span class="text-accent">ready to use.</span></h2>
+          <p class="section-lead">Each supported format has a verified magic-byte signature and a matching set of allowed MIME types. Add the extension to your allow-list and FileShield.NET knows the rest.</p>
+        </div>
+
+        <div class="filetype-groups">
+          <div class="filetype-group">
+            <div class="filetype-group-head">
+              <span class="filetype-group-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2"/><path d="M21 15l-4.5-4.5L5 22"/></svg>
+              </span>
+              <h3 class="filetype-group-title">Images</h3>
+            </div>
+            <div class="filetype-cards">
+              <div class="filetype-card">
+                <span class="filetype-ext">.jpg / .jpeg</span>
+                <span class="filetype-sig"><code>FF D8 FF</code></span>
+                <span class="filetype-mime">image/jpeg</span>
+              </div>
+              <div class="filetype-card">
+                <span class="filetype-ext">.png</span>
+                <span class="filetype-sig"><code>89 50 4E 47 0D 0A 1A 0A</code></span>
+                <span class="filetype-mime">image/png</span>
+              </div>
+              <div class="filetype-card">
+                <span class="filetype-ext">.gif</span>
+                <span class="filetype-sig"><code>47 49 46 38</code></span>
+                <span class="filetype-mime">image/gif</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filetype-group">
+            <div class="filetype-group-head">
+              <span class="filetype-group-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V7l-5-5z"/><path d="M14 2v5h5"/></svg>
+              </span>
+              <h3 class="filetype-group-title">Documents</h3>
+            </div>
+            <div class="filetype-cards">
+              <div class="filetype-card">
+                <span class="filetype-ext">.pdf</span>
+                <span class="filetype-sig"><code>25 50 44 46</code></span>
+                <span class="filetype-mime">application/pdf</span>
+              </div>
+              <div class="filetype-card">
+                <span class="filetype-ext">.doc</span>
+                <span class="filetype-sig"><code>D0 CF 11 E0</code></span>
+                <span class="filetype-mime">application/msword</span>
+              </div>
+              <div class="filetype-card">
+                <span class="filetype-ext">.xls</span>
+                <span class="filetype-sig"><code>D0 CF 11 E0</code></span>
+                <span class="filetype-mime">application/vnd.ms-excel</span>
+              </div>
+              <div class="filetype-card">
+                <span class="filetype-ext">.ppt</span>
+                <span class="filetype-sig"><code>D0 CF 11 E0</code></span>
+                <span class="filetype-mime">application/vnd.ms-powerpoint</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filetype-group">
+            <div class="filetype-group-head">
+              <span class="filetype-group-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8"/><path d="M3 8l2-4h14l2 4M10 12h4"/></svg>
+              </span>
+              <h3 class="filetype-group-title">Archives &amp; Office Open XML</h3>
+              <span class="filetype-group-note">Structure-inspected</span>
+            </div>
+            <div class="filetype-cards">
+              <div class="filetype-card">
+                <span class="filetype-ext">.zip</span>
+                <span class="filetype-sig"><code>50 4B 03 04</code></span>
+                <span class="filetype-mime">application/zip, application/x-zip-compressed</span>
+              </div>
+              <div class="filetype-card">
+                <span class="filetype-ext">.docx</span>
+                <span class="filetype-sig"><code>50 4B 03 04</code></span>
+                <span class="filetype-mime">application/vnd.openxmlformats-officedocument.wordprocessingml.document</span>
+              </div>
+              <div class="filetype-card">
+                <span class="filetype-ext">.xlsx</span>
+                <span class="filetype-sig"><code>50 4B 03 04</code></span>
+                <span class="filetype-mime">application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</span>
+              </div>
+              <div class="filetype-card">
+                <span class="filetype-ext">.pptx</span>
+                <span class="filetype-sig"><code>50 4B 03 04</code></span>
+                <span class="filetype-mime">application/vnd.openxmlformats-officedocument.presentationml.presentation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="table-footnote">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 4.5l-7.4 12.8A2 2 0 004.6 20h14.8a2 2 0 001.7-2.7l-7.4-12.8a2 2 0 00-3.4 0z"/></svg>
+          <span><strong>Note on OOXML.</strong> <code>.docx</code>, <code>.xlsx</code>, and <code>.pptx</code> share the ZIP magic bytes. FileShield.NET disambiguates them by requiring <code>[Content_Types].xml</code> and the format's expected main part.</span>
+        </p>
+      </div>
+    </section>
+    <section class="section" id="archive-safety">
+      <div class="container split split-reverse">
+        <div class="split-visual">
+          <div class="safety-card">
+            <div class="safety-card-header">
+              <span class="safety-card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg>
+              </span>
+              <div>
+                <p class="safety-card-title">Archive inspection</p>
+                <p class="safety-card-sub">.zip &middot; .docx &middot; .xlsx &middot; .pptx</p>
+              </div>
+            </div>
+            <ul class="safety-list">
+              <li><span class="safety-bullet"></span><span>Rejects invalid ZIP structure and unreadable entries.</span></li>
+              <li><span class="safety-bullet"></span><span>Blocks <strong>zip-slip</strong> paths (<code>..</code>, absolute paths, backslashes, drive letters, control chars).</span></li>
+              <li><span class="safety-bullet"></span><span>Enforces entry-count and per-entry / total uncompressed size limits.</span></li>
+              <li><span class="safety-bullet"></span><span>Counts <strong>actual bytes read</strong>, not just the ZIP header &mdash; catching spoofed sizes.</span></li>
+              <li><span class="safety-bullet"></span><span>Rejects suspicious compression ratios to reduce decompression-bomb risk.</span></li>
+              <li><span class="safety-bullet"></span><span>For OOXML, requires <code>[Content_Types].xml</code> and the format's main part.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="split-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Archive safety</span></p>
+          <h2 class="section-title">Archives get <span class="text-accent">extra scrutiny.</span></h2>
+          <p class="section-lead">A ZIP can be valid and still be dangerous. FileShield.NET opens the container and inspects its structure before you ever extract or store it.</p>
+          <p class="body-text">This protects against common structural attacks like path traversal on extraction, oversized entries that exhaust memory or disk, and zip bombs that expand far beyond their compressed size.</p>
+
+          <div class="notice notice-warn">
+            <div class="notice-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01"/><path d="M10.3 4.5l-7.4 12.8A2 2 0 004.6 20h14.8a2 2 0 001.7-2.7l-7.4-12.8a2 2 0 00-3.4 0z"/></svg>
+            </div>
+            <div>
+              <p class="notice-title">Validation, not malware scanning</p>
+              <p class="notice-text">FileShield.NET validates structure and identity. It does <strong>not</strong> scan for viruses or inspect the semantic contents of files. For high-risk scenarios, pair it with a dedicated antivirus or content-scanning service.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="errors">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Error handling</span></p>
+            <h2 class="section-title">Predictable failures, <span class="text-accent">actionable messages.</span></h2>
+            <p class="section-lead">Your app never has to guess what went wrong. Every failing check returns a descriptive message you can log or surface to the client.</p>
+          </div>
+        </div>
+
+        <div class="errors-layout">
+          <div class="code-window">
+            <div class="code-window-bar">
+              <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="code-window-title">Handling the result</span>
+            </div>
+            <pre class="code-block"><code><span class="tok-kw">var</span> result = <span class="tok-kw">await</span> validator.<span class="tok-fn">ValidateAsync</span>(
+    file, HttpContext.RequestAborted);
+
+<span class="tok-kw">if</span> (!result.IsValid)
+{
+    <span class="tok-com">// Log or return the reasons</span>
+    <span class="tok-kw">foreach</span> (<span class="tok-kw">var</span> error <span class="tok-kw">in</span> result.Errors)
+        logger.<span class="tok-fn">LogWarning</span>(<span class="tok-str">"Upload rejected: {Error}"</span>, error);
+
+    <span class="tok-kw">return</span> <span class="tok-fn">BadRequest</span>(<span class="tok-kw">new</span> { result.Errors });
+}
+
+<span class="tok-com">// Safe to accept the file</span>
+<span class="tok-kw">return</span> <span class="tok-fn">Ok</span>();</code></pre>
+          </div>
+
+          <div class="error-messages-card">
+            <p class="error-messages-title">Possible validation messages</p>
+            <ul class="error-message-list">
+              <li><code>"Invalid filename."</code></li>
+              <li><code>"A readable, seekable stream is required."</code></li>
+              <li><code>"File extension is not allowed."</code></li>
+              <li><code>"File size exceeds the allowed limit or is empty."</code></li>
+              <li><code>"Declared file size does not match stream size."</code></li>
+              <li><code>"File signature does not match its extension."</code></li>
+              <li><code>"File MIME type does not match its extension."</code></li>
+              <li><code>"Archive content is invalid or unsafe."</code></li>
+              <li><code>"File could not be read."</code></li>
+              <li><code>"No file was uploaded."</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="changelog">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Changelog</span></p>
+          <h2 class="section-title">What's <span class="text-accent">new.</span></h2>
+          <p class="section-lead">A short record of notable releases. For full commit history, see the repository on GitHub.</p>
+        </div>
+
+        <div class="changelog">
+          <article class="release">
+            <div class="release-meta">
+              <span class="release-version">v2.1.0</span>
+              <span class="release-tag release-tag-latest">Latest</span>
+            </div>
+            <div class="release-body">
+              <h3 class="release-title">Hardening &amp; safer defaults</h3>
+              <ul class="release-list">
+                <li>Validate <code>FileValidationOptions</code> on registration (size, archive limits, extension format).</li>
+                <li>Catch broken streams and damaged ZIPs and return a validation error instead of throwing.</li>
+                <li>Detect zip-slip in folder entries as well as file entries.</li>
+                <li>Count the real uncompressed bytes of archive entries to defend against spoofed ZIP headers.</li>
+                <li>Enforce compression-ratio limits to reduce decompression-bomb risk.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="release">
+            <div class="release-meta">
+              <span class="release-version">v2.0.0</span>
+            </div>
+            <div class="release-body">
+              <h3 class="release-title">ASP.NET Core integration</h3>
+              <ul class="release-list">
+                <li>Added <code>ValidateAsync(IFormFile, CancellationToken)</code> for direct upload validation.</li>
+                <li>Kept the stream-based overload for non-ASP.NET scenarios.</li>
+                <li>Targets <code>net10.0</code> and uses the ASP.NET Core shared framework.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="release">
+            <div class="release-meta">
+              <span class="release-version">v1.0.0</span>
+            </div>
+            <div class="release-body">
+              <h3 class="release-title">Initial release</h3>
+              <ul class="release-list">
+                <li>Filename, extension, size, signature, MIME, and archive validation.</li>
+                <li>Configurable archive safety limits.</li>
+                <li>Dependency injection via <code>AddFileShield(...)</code>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="roadmap">
+          <h3 class="subsection-title">Roadmap</h3>
+          <div class="roadmap-grid">
+            <div class="roadmap-card">
+              <span class="roadmap-label">Planned</span>
+              <p class="roadmap-text">Richer archive content inspection rules.</p>
+            </div>
+            <div class="roadmap-card">
+              <span class="roadmap-label">Planned</span>
+              <p class="roadmap-text">Pluggable content scanners for antivirus/analysis services and deeper format validation.</p>
+            </div>
+            <div class="roadmap-card">
+              <span class="roadmap-label">Planned</span>
+              <p class="roadmap-text">Multi-targeting to broaden supported frameworks beyond <code>net10.0</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cta">
+      <div class="container cta-inner">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Get started</span></p>
+          <h2 class="section-title">Ship safer uploads <span class="text-accent">today.</span></h2>
+          <p class="section-lead">FileShield.NET is free, open source, and ready to drop into your .NET app.</p>
+        </div>
+        <div class="cta-actions">
+          <div class="code-window code-window-compact cta-install">
+            <div class="code-window-bar">
+              <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="code-window-title">Install</span>
+              <button class="copy-btn" data-copy="dotnet add package FileShield.NET" aria-label="Copy install command">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre class="code-block"><code><span class="tok-prompt">$</span> dotnet add package FileShield.NET</code></pre>
+          </div>
+          <div class="cta-links">
+            <a class="btn btn-primary" href="https://www.nuget.org/packages/FileShield.NET" target="_blank" rel="noopener noreferrer">View on NuGet</a>
+            <a class="btn btn-secondary" href="https://github.com/medjmal54/FileShield.NET" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-mark">
+          <img src="assets/fileshield-icon.png" alt="" width="28" height="28">
+          <span class="brand-name">FileShield<span class="brand-dot">.NET</span></span>
+        </div>
+        <p class="footer-tagline">Lightweight file validation for .NET.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-heading">Project</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/medjmal54/FileShield.NET" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.nuget.org/packages/FileShield.NET" target="_blank" rel="noopener noreferrer">NuGet</a></li>
+            <li><a href="https://github.com/medjmal54/FileShield.NET/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Docs</p>
+          <ul class="footer-links">
+            <li><a href="#quickstart">Quick start</a></li>
+            <li><a href="#api">API reference</a></li>
+            <li><a href="#configuration">Configuration</a></li>
+            <li><a href="#changelog">Changelog</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 FileShield.NET &middot; Built by <a href="https://github.com/medjmal54" target="_blank" rel="noopener noreferrer">coderman</a>.</p>
+      <p class="footer-note">Not a malware scanner. Validate structure, then scan when risk demands it.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
